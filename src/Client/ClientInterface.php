@@ -20,7 +20,7 @@ interface ClientInterface
      *
      * @return RequestInterface
      */
-    public function newRequest(RequestParametersInterface $parameters = null, ReaderInterface $stdin = null);
+    public function newRequest(?RequestParametersInterface $parameters = null, ?ReaderInterface $stdin = null);
 
     /**
      * Send request, but don't wait for response.

@@ -57,7 +57,7 @@ class Client
      *
      * @return RequestInterface
      */
-    public function newRequest(RequestParametersInterface $parameters = null, ReaderInterface $stdin = null)
+    public function newRequest(?RequestParametersInterface $parameters = null, ?ReaderInterface $stdin = null)
     {
         return new Request(Role::responder(), $this->nextRequestId++, true, $parameters, $stdin);
     }

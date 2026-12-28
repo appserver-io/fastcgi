@@ -1,7 +1,7 @@
 <?php
 namespace Crunch\FastCGI\Protocol;
 
-use PHPUnit_Framework_TestCase as TestCase;
+use PHPUnit\Framework\TestCase as TestCase;
 
 /**
  * @coversDefaultClass \Crunch\FastCGI\Protocol\Record
@@ -14,11 +14,11 @@ class RecordTest extends TestCase
      */
     public function testInstanceKeepsType()
     {
-        $header = $this->prophesize('\Crunch\FastCGI\Protocol\Header');
-        $header->getLength()->willReturn(3);
-        $header->getType()->shouldBeCalled();
+        $header = $this->getMockBuilder('\Crunch\FastCGI\Protocol\Header')->disableOriginalConstructor()->getMock();
+        $header->method('getLength')->willReturn(3);
+        $header->expects($this->atLeastOnce())->method('getType');
 
-        $record = new Record($header->reveal(), 'foo');
+        $record = new Record($header, 'foo');
         $record->getType();
     }
 
@@ -27,11 +27,11 @@ class RecordTest extends TestCase
      */
     public function testInstanceKeepsRequestId()
     {
-        $header = $this->prophesize('\Crunch\FastCGI\Protocol\Header');
-        $header->getLength()->willReturn(3);
-        $header->getRequestId()->shouldBeCalled();
+        $header = $this->getMockBuilder('\Crunch\FastCGI\Protocol\Header')->disableOriginalConstructor()->getMock();
+        $header->method('getLength')->willReturn(3);
+        $header->expects($this->atLeastOnce())->method('getRequestId');
 
-        $record = new Record($header->reveal(), 'foo');
+        $record = new Record($header, 'foo');
         $record->getRequestId();
     }
 
@@ -40,10 +40,10 @@ class RecordTest extends TestCase
      */
     public function testInstanceKeepsBody()
     {
-        $header = $this->prophesize('\Crunch\FastCGI\Protocol\Header');
-        $header->getLength()->willReturn(3);
+        $header = $this->getMockBuilder('\Crunch\FastCGI\Protocol\Header')->disableOriginalConstructor()->getMock();
+        $header->method('getLength')->willReturn(3);
 
-        $record = new Record($header->reveal(), 'foo');
+        $record = new Record($header, 'foo');
 
         self::assertEquals('foo', $record->getContent());
     }
@@ -66,7 +66,7 @@ class RecordTest extends TestCase
      */
     public function testInvalidPayloadTypes($payload)
     {
-        $this->setExpectedException('\InvalidArgumentException');
+        $this->expectException('\InvalidArgumentException');
 
         $header = new Header(RecordType::beginRequest(), 1, 2);
 
@@ -93,7 +93,7 @@ class RecordTest extends TestCase
      */
     public function testPayloadLengthMismatch($length, $payload)
     {
-        $this->setExpectedException('\LengthException');
+        $this->expectException('\LengthException');
 
         $header = new Header(RecordType::beginRequest(), 1, $length);
 
