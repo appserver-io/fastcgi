@@ -1,7 +1,7 @@
 <?php
 namespace Crunch\FastCGI\Protocol;
 
-use PHPUnit_Framework_TestCase as TestCase;
+use PHPUnit\Framework\TestCase as TestCase;
 
 /**
  * @coversDefaultClass \Crunch\FastCGI\Protocol\Header
@@ -61,7 +61,7 @@ class HeaderTest extends TestCase
      */
     public function testInvalidConstructorArguments($exception, RecordType $type, $requestId, $length, $padding)
     {
-        $this->setExpectedException($exception);
+        $this->expectException($exception);
 
         new Header($type, $requestId, $length, $padding);
     }
@@ -180,7 +180,7 @@ class HeaderTest extends TestCase
      */
     public function testInvalidHeaderStrings($exception, $headerString)
     {
-        $this->setExpectedException($exception);
+        $this->expectException($exception);
 
         Header::decode($headerString);
     }

@@ -31,7 +31,7 @@ class Request implements RequestInterface
      * @param RequestParametersInterface|null $parameters
      * @param ReaderInterface|null            $stdin
      */
-    public function __construct(Role $role, $requestId, $keepConnection = true, RequestParametersInterface $parameters = null, ReaderInterface $stdin = null)
+    public function __construct(Role $role, $requestId, $keepConnection = true, ?RequestParametersInterface $parameters = null, ?ReaderInterface $stdin = null)
     {
         $this->role = $role;
         $this->requestId = $requestId;

@@ -9,18 +9,18 @@ use Crunch\FastCGI\Protocol\Response;
 use Crunch\FastCGI\ReaderWriter\StringReader;
 use React\Dns\Resolver\Factory as ResolverFactory;
 use React\EventLoop\Factory as LoopFactory;
-use React\SocketClient\Connector as SocketConnector;
+use React\Socket\Connector as SocketConnector;
 
 /**
  * Integration test testing the client against a real FastCGI-server (php5-fpm)
  *
  * @coversNothing
  */
-class IntegrationTest extends \PHPUnit_Framework_TestCase
+class IntegrationTest extends \PHPUnit\Framework\TestCase
 {
     private $fpmExists = true;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -41,7 +41,7 @@ class IntegrationTest extends \PHPUnit_Framework_TestCase
         }
     }
 
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
         parent::tearDownAfterClass();
 
@@ -89,7 +89,7 @@ class IntegrationTest extends \PHPUnit_Framework_TestCase
         $dnsResolverFactory = new ResolverFactory();
         $dns = $dnsResolverFactory->createCached('0.0.0.0', $loop);
 
-        $connector = new SocketConnector($loop, $dns);
+        $connector = new SocketConnector(['dns' => $dns], $loop);
 
         $factory = new ClientFactory($loop, $connector);
 
@@ -131,7 +131,7 @@ class IntegrationTest extends \PHPUnit_Framework_TestCase
         $dnsResolverFactory = new ResolverFactory();
         $dns = $dnsResolverFactory->createCached('0.0.0.0', $loop);
 
-        $connector = new SocketConnector($loop, $dns);
+        $connector = new SocketConnector(['dns' => $dns], $loop);
 
         $factory = new ClientFactory($loop, $connector);
 
@@ -170,7 +170,7 @@ class IntegrationTest extends \PHPUnit_Framework_TestCase
         $dnsResolverFactory = new ResolverFactory();
         $dns = $dnsResolverFactory->createCached('0.0.0.0', $loop);
 
-        $connector = new SocketConnector($loop, $dns);
+        $connector = new SocketConnector(['dns' => $dns], $loop);
 
         $factory = new ClientFactory($loop, $connector);
 
@@ -211,7 +211,7 @@ class IntegrationTest extends \PHPUnit_Framework_TestCase
         $dnsResolverFactory = new ResolverFactory();
         $dns = $dnsResolverFactory->createCached('0.0.0.0', $loop);
 
-        $connector = new SocketConnector($loop, $dns);
+        $connector = new SocketConnector(['dns' => $dns], $loop);
 
         $factory = new ClientFactory($loop, $connector);
 
@@ -252,7 +252,7 @@ class IntegrationTest extends \PHPUnit_Framework_TestCase
         $dnsResolverFactory = new ResolverFactory();
         $dns = $dnsResolverFactory->createCached('0.0.0.0', $loop);
 
-        $connector = new SocketConnector($loop, $dns);
+        $connector = new SocketConnector(['dns' => $dns], $loop);
 
         $factory = new ClientFactory($loop, $connector);
 

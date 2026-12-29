@@ -3,7 +3,7 @@ namespace Crunch\FastCGI\Client;
 
 use React\EventLoop\LoopInterface;
 use React\Promise\PromiseInterface;
-use React\SocketClient\ConnectorInterface;
+use React\Socket\ConnectorInterface;
 use React\Stream\DuplexStreamInterface;
 
 class Factory
@@ -33,7 +33,7 @@ class Factory
      */
     public function createClient($host, $port)
     {
-        return $this->connector->create($host, $port)->then(function (DuplexStreamInterface $stream) {
+        return $this->connector->connect(sprintf('%s:%d', $host, $port))->then(function (DuplexStreamInterface $stream) {
             return new Client($stream);
         });
     }
